@@ -12,7 +12,7 @@ description: |
 grade: stable
 confinement: strict
 icon: com.hypixel.HytaleLauncher.png
-license: Proprietary
+license: proprietary
 
 apps:
   hytale:
@@ -20,6 +20,8 @@ apps:
     desktop: usr/share/applications/com.hypixel.HytaleLauncher.desktop
     common-id: com.hypixel.HytaleLauncher
     extensions: [gnome]
+    environment:
+      HOME: $SNAP_USER_COMMON
     plugs:
       - audio-playback
       - network
@@ -50,6 +52,7 @@ parts:
       python3 -c "import zipfile; zipfile.ZipFile('hytale-launcher-${VERSION}.zip').extractall('.')"
 
       mkdir -p $CRAFT_PART_INSTALL/usr/bin
+      chmod +x hytale-launcher
       mv -f hytale-launcher $CRAFT_PART_INSTALL/usr/bin/
 
       craftctl set version="$VERSION"
